@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portals Market - TON NFTs</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0; padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0d1117;
+    color: #c9d1d9;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    background-color: #161b22;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #30363d;
+  }
+  header .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  header .logo img {
+    height: 50px;
+    border-radius: 8px;
+  }
+  header .logo h1 {
+    font-size: 1.8rem;
+    color: #58a6ff;
+    user-select: none;
+  }
+  nav {
+    display: flex;
+    gap: 25px;
+  }
+  nav a {
+    color: #8b949e;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    color: #58a6ff;
+  }
+
+  main {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Search and Filter */
+  .search-filter {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-filter input[type="text"],
+  .search-filter input[type="number"] {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    width: 200px;
+    background: #21262d;
+    color: #c9d1d9;
+  }
+  .search-filter label {
+    font-size: 0.9rem;
+    color: #8b949e;
+  }
+  .search-filter button {
+    background-color: #238636;
+    color: white;
+    border: none;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .search-filter button:hover {
+    background-color: #2ea043;
+  }
+
+  /* NFT Grid */
+  .nft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+  }
+  .nft-card {
+    background: #21262d;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(20,20,20,0.7);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+  .nft-card:hover {
+    transform: translateY(-8px);
+  }
+  .nft-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+  .nft-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .nft-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #58a6ff;
+  }
+  .nft-price {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #79c0ff;
+  }
+  .buy-btn {
+    background-color: #238636;
+    color: white;
+    padding: 10px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .buy-btn:hover {
+    background-color: #2ea043;
+  }
+
+  /* About Section */
+  #about {
+    margin-top: 60px;
+    background: #161b22;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #238636aa;
+  }
+  #about h2 {
+    color: #58a6ff;
+    margin-bottom: 15px;
+  }
+  #about p {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #c9d1d9;
+  }
+
+  /* Contact Form */
+  #contact {
+    margin-top: 60px;
+    background: #161b22;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #238636aa;
+  }
+  #contact h2 {
+    color: #58a6ff;
+    margin-bottom: 15px;
+  }
+  #contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  #contact label {
+    font-weight: 600;
+    color: #8b949e;
+  }
+  #contact input[type="text"],
+  #contact input[type="email"],
+  #contact textarea {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background: #21262d;
+    color: #c9d1d9;
+    font-size: 1rem;
+    resize: vertical;
+  }
+  #contact textarea {
+    min-height: 100px;
+  }
+  #contact button {
+    width: 150px;
+    background-color: #238636;
+    border: none;
+    color: white;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  #contact button:hover {
+    background-color: #2ea043;
+  }
+
+  /* Footer */
+  footer {
+    background-color: #161b22;
+    padding: 20px 40px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #8b949e;
+    border-top: 1px solid #30363d;
+    user-select: none;
+  }
+
+  /* Responsive */
+  @media(max-width: 600px) {
+    header {
+      flex-direction: column;
+      gap: 15px;
+    }
+    nav {
+      gap: 15px;
+    }
+    .search-filter {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .search-filter input[type="text"],
+    .search-filter input[type="number"] {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://www.findmini.app/_astro/avatar_9xf5gwd17v_Z2ki7Ba.webp" alt="Portals Market Logo" />
+    <h1>Portals Market</h1>
+  </div>
+  <nav>
+    <a href="#market">Market</a>
+    <a href="#about">About Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="market">
+    <div class="search-filter">
+      <input type="text" id="searchInput" placeholder="Search NFTs..." title="Search by name" />
+      <label for="minPrice">Min Price (TON):</label>
+      <input type="number" id="minPrice" min="0" step="0.01" placeholder="0" />
+      <label for="maxPrice">Max Price (TON):</label>
+      <input type="number" id="maxPrice" min="0" step="0.01" placeholder="100" />
+      <button onclick="filterNFTs()">Filter</button>
+      <button onclick="resetFilters()">Reset</button>
+    </div>
+
+    <div class="nft-grid" id="nftContainer">
+      <!-- NFT cards inserted here -->
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Portals Market</h2>
+    <p>
+      Welcome to Portals Market, the premier display-only platform for Telegram-related NFTs on the TON blockchain.
+      Here you can browse, search, and filter unique NFT collectibles with real-looking prices.
+      Please note that this is a demo site: no real transactions will be made.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm" onsubmit="handleContact(event)">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required placeholder="Your name" />
+      <label for="email">Email:</label>
+      <input type="email" id="email" required placeholder="your.email@example.com" />
+      <label for="message">Message:</label>
+      <textarea id="message" required placeholder="Write your message here..."></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Portals Market. All rights reserved.
+</footer>
+
+<script>
+  const nftData = [
+    {
+      id: 1,
+      name: "Telegram Portal #1",
+      image: "https://cdn.pixabay.com/photo/2017/01/06/19/15/telegram-1958172_1280.png",
+      price: 2.5,
+    },
+    {
+      id: 2,
+      name: "Telegram Portal #2",
+      image: "https://cdn.pixabay.com/photo/2021/09/13/06/01/chat-6619606_1280.png",
+      price: 5.75,
+    },
+    {
+      id: 3,
+      name: "Telegram Portal #3",
+      image: "https://cdn.pixabay.com/photo/2018/02/21/15/06/telegram-3162436_1280.png",
+      price: 1.2,
+    },
+    {
+      id: 4,
+      name: "Telegram Portal #4",
+      image: "https://cdn.pixabay.com/photo/2022/07/14/19/30/chat-7328222_1280.png",
+      price: 7.1,
+    },
+    {
+      id: 5,
+      name: "Telegram Portal #5",
+      image: "https://cdn.pixabay.com/photo/2020/04/27/23/06/telegram-5105534_1280.png",
+      price: 3.9,
+    },
+    {
+      id: 6,
+      name: "Telegram Portal #6",
+      image: "https://cdn.pixabay.com/photo/2017/08/05/18/28/telegram-2581701_1280.png",
+      price: 4.3,
+    },
+    {
+      id: 7,
+      name: "Telegram Portal #7",
+      image: "https://cdn.pixabay.com/photo/2018/03/06/18/10/telegram-3200640_1280.png",
+      price: 2.9,
+    },
+    {
+      id: 8,
+      name: "Telegram Portal #8",
+      image: "https://cdn.pixabay.com/photo/2017/01/06/19/15/telegram-1958172_1280.png",
+      price: 6.0,
+          },
+    {
+      id: 9,
+      name: "Telegram Portal #9",
+      image: "https://cdn.pixabay.com/photo/2019/04/03/12/47/telegram-4095043_1280.png",
+      price: 1.7,
+    },
+    {
+      id: 10,
+      name: "Telegram Portal #10",
+      image: "https://cdn.pixabay.com/photo/2020/02/15/15/53/telegram-4855640_1280.png",
+      price: 3.1,
+    },
+  ];
+
+  const nftContainer = document.getElementById("nftContainer");
+
+  function displayNFTs(nfts) {
+    nftContainer.innerHTML = "";
+    if (nfts.length === 0) {
+      nftContainer.innerHTML = "<p style='color:#f85149; font-weight:bold;'>No NFTs found.</p>";
+      return;
+    }
+    nfts.forEach(nft => {
+      const card = document.createElement("div");
+      card.className = "nft-card";
+      card.innerHTML = `
+        <img src="${nft.image}" alt="${nft.name}" class="nft-image" />
+        <div class="nft-content">
+          <div>
+            <div class="nft-name">${nft.name}</div>
+            <div class="nft-price">${nft.price} TON</div>
+          </div>
+          <button class="buy-btn" onclick="buyNFT(${nft.id})">Buy</button>
+        </div>
+      `;
+      nftContainer.appendChild(card);
+    });
+  }
+
+  function filterNFTs() {
+    const searchText = document.getElementById("searchInput").value.toLowerCase();
+    const minPrice = parseFloat(document.getElementById("minPrice").value) || 0;
+    const maxPrice = parseFloat(document.getElementById("maxPrice").value) || Infinity;
+
+    const filtered = nftData.filter(nft => {
+      const matchesName = nft.name.toLowerCase().includes(searchText);
+      const inPriceRange = nft.price >= minPrice && nft.price <= maxPrice;
+      return matchesName && inPriceRange;
+    });
+
+    displayNFTs(filtered);
+  }
+
+  function resetFilters() {
+    document.getElementById("searchInput").value = "";
+    document.getElementById("minPrice").value = "";
+    document.getElementById("maxPrice").value = "";
+    displayNFTs(nftData);
+  }
+
+  function buyNFT(id) {
+    const nft = nftData.find(n => n.id === id);
+    if (!nft) return;
+    alert(`This is a demo! Buying "${nft.name}" for ${nft.price} TON is not real.`);
+  }
+
+  function handleContact(event) {
+    event.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill out all fields.");
+      return;
+    }
+
+    alert(`Thank you, ${name}! Your message has been received.\n\n(This is a demo site; no actual message was sent.)`);
+    document.getElementById("contactForm").reset();
+  }
+
+ let nftData = [];
+
+fetch('nfts.json')
+  .then(response => response.json())
+  .then(data => {
+    nftData = data;
+    displayNFTs(nftData);
+  })
+  .catch(err => {
+    console.error('Failed to load NFTs:', err);
+  });
+
+</script>
+
+</body>
+</html>
